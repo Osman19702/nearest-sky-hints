@@ -76,9 +76,11 @@ Keep the old atlas as long as app versions that use it are in use: each gets its
 ## Looking after it
 
 GitHub turns off scheduled workflows in a public repository after 60 days without a commit, and
-its email about that is easy to miss. The app's Settings show the time of the map in use; if it
-is old, open the Actions tab, choose Publish and press "Enable workflow". A look at the Actions
-tab every six weeks, or any commit, keeps it running.
+its email about that is easy to miss. `.github/workflows/keepalive.yml` prevents it: on the 1st and
+the 15th of each month it commits the date to `.github/keepalive` when the last commit is 20 days
+old or more (a manual run always commits). If the map still stops, the app's Settings show the
+time of the map in use as old: open the Actions tab, choose Publish (and Keep alive) and press
+"Enable workflow".
 
 ## Credits
 
